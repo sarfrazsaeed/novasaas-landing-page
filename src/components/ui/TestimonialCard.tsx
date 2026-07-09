@@ -20,11 +20,12 @@ export default function TestimonialCard({
 }: TestimonialCardProps) {
   return (
     <motion.div
-      className="bg-white rounded-2xl p-6 border border-ink-100 shadow-sm h-full flex flex-col"
+      className="bg-white rounded-2xl p-6 border border-ink-100 shadow-soft hover:shadow-lift hover:border-brand-200/70 h-full flex flex-col transition-shadow duration-300"
       variants={fadeInSide(direction)}
       initial="hidden"
       whileInView="visible"
       viewport={{ once: true, amount: 0.3 }}
+      whileHover={{ y: -4 }}
       transition={{ duration: 0.6, delay, ease: 'easeOut' }}
     >
       <div className="flex items-center gap-1 mb-4" aria-label={`${rating} out of 5 stars`}>
@@ -34,7 +35,7 @@ export default function TestimonialCard({
       </div>
       <p className="text-sm text-ink-600 leading-relaxed flex-1 mb-6">&ldquo;{quote}&rdquo;</p>
       <div className="flex items-center gap-3">
-        <div className="w-10 h-10 rounded-full bg-brand-100 text-brand-700 flex items-center justify-center font-semibold text-sm flex-shrink-0">
+        <div className="w-10 h-10 rounded-full bg-gradient-to-br from-brand-100 to-violet-100 text-brand-700 flex items-center justify-center font-semibold text-sm flex-shrink-0 ring-1 ring-inset ring-brand-200/50">
           {avatar}
         </div>
         <div>

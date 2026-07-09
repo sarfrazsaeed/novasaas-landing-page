@@ -6,11 +6,15 @@ import AnimatedSection from '../ui/AnimatedSection'
 
 export default function Features() {
   return (
-    <section id="features" className="section-padding bg-white">
-      <div className="container-page">
+    <section id="features" className="relative section-padding bg-white overflow-hidden">
+      <div className="absolute inset-0 bg-mesh-glow-soft" aria-hidden="true" />
+      <div className="container-page relative">
         <AnimatedSection className="text-center">
           <span className="eyebrow justify-center mb-4">Everything you need</span>
-          <h2 className="section-heading">Built for how modern teams actually work</h2>
+          <h2 className="section-heading">
+            Built for how modern teams{' '}
+            <span className="text-gradient-brand">actually work</span>
+          </h2>
           <p className="section-subtitle">
             From quick wins to complex multi-step automations, NovaSaaS gives your team the tools to
             eliminate busywork without writing code.

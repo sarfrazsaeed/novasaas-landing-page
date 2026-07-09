@@ -4,7 +4,7 @@ import type { ButtonProps } from '../../types'
 const variantClasses: Record<string, string> = {
   primary: 'btn-primary',
   outline: 'btn-outline',
-  ghost: 'btn-ghost',
+  ghost: 'btn-ghost-outline',
 }
 
 const sizeClasses: Record<string, string> = {

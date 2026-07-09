@@ -15,8 +15,9 @@ export default function Footer() {
   }
 
   return (
-    <footer className="bg-ink-900 text-ink-300">
-      <AnimatedSection className="container-page py-16">
+    <footer className="relative bg-ink-900 text-ink-300 overflow-hidden">
+      <div className="absolute inset-0 bg-mesh-glow-soft opacity-60" aria-hidden="true" />
+      <AnimatedSection className="container-page relative py-20">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-10 lg:gap-8">
           {/* Brand + newsletter */}
           <div className="lg:col-span-2">
@@ -26,7 +27,7 @@ export default function Footer() {
               </span>
               {siteConfig.name}
             </a>
-            <p className="text-sm text-ink-300 max-w-sm mb-6">{siteConfig.description}</p>
+            <p className="text-sm text-ink-300 max-w-sm mb-6 leading-relaxed">{siteConfig.description}</p>
 
             <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-2 max-w-sm">
               <label htmlFor="newsletter-email" className="sr-only">
@@ -39,11 +40,11 @@ export default function Footer() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="you@company.com"
-                className="flex-1 bg-ink-800 border border-ink-600 rounded-xl px-4 py-2.5 text-sm text-white placeholder:text-ink-400 focus:border-brand-500 focus:outline-none"
+                className="flex-1 min-h-[44px] bg-white/[0.04] border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white placeholder:text-ink-400 focus:border-brand-400 focus:bg-white/[0.06] focus:outline-none backdrop-blur-sm transition-colors"
               />
               <button
                 type="submit"
-                className="inline-flex items-center justify-center gap-1.5 bg-brand-500 hover:bg-brand-600 text-white px-4 py-2.5 rounded-xl text-sm font-semibold transition-colors duration-200"
+                className="inline-flex items-center justify-center gap-1.5 min-h-[44px] bg-gradient-brand hover:shadow-glow text-white px-4 py-2.5 rounded-xl text-sm font-semibold transition-all duration-300"
               >
                 Subscribe
                 <ArrowRight className="w-4 h-4" />
@@ -62,7 +63,7 @@ export default function Footer() {
           <FooterColumn title="Resources" links={footerLinks.resources} />
         </div>
 
-        <div className="mt-12 pt-8 border-t border-ink-700 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="mt-14 pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
           <p className="text-xs text-ink-400 text-center sm:text-left">
             &copy; {new Date().getFullYear()} {siteConfig.name}. All rights reserved.
           </p>
@@ -76,13 +77,25 @@ export default function Footer() {
           </div>
 
           <div className="flex items-center gap-3">
-            <a href="#" aria-label="Twitter" className="text-ink-400 hover:text-white transition-colors">
+            <a
+              href="#"
+              aria-label="Twitter"
+              className="w-9 h-9 flex items-center justify-center rounded-lg text-ink-400 hover:text-white hover:bg-white/[0.06] transition-colors"
+            >
               <Twitter className="w-4 h-4" />
             </a>
-            <a href="#" aria-label="LinkedIn" className="text-ink-400 hover:text-white transition-colors">
+            <a
+              href="#"
+              aria-label="LinkedIn"
+              className="w-9 h-9 flex items-center justify-center rounded-lg text-ink-400 hover:text-white hover:bg-white/[0.06] transition-colors"
+            >
               <Linkedin className="w-4 h-4" />
             </a>
-            <a href="#" aria-label="GitHub" className="text-ink-400 hover:text-white transition-colors">
+            <a
+              href="#"
+              aria-label="GitHub"
+              className="w-9 h-9 flex items-center justify-center rounded-lg text-ink-400 hover:text-white hover:bg-white/[0.06] transition-colors"
+            >
               <Github className="w-4 h-4" />
             </a>
           </div>

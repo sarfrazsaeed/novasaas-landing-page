@@ -10,7 +10,9 @@ export default function Testimonials() {
       <div className="container-page">
         <AnimatedSection className="text-center">
           <span className="eyebrow justify-center mb-4">Loved by teams everywhere</span>
-          <h2 className="section-heading">Don&rsquo;t just take our word for it</h2>
+          <h2 className="section-heading">
+            Don&rsquo;t just <span className="text-gradient-brand">take our word for it</span>
+          </h2>
           <p className="section-subtitle">
             Thousands of teams use NovaSaaS to automate their busiest workflows. Here&rsquo;s what a few of
             them have to say.

@@ -9,19 +9,22 @@ export default function Pricing() {
   const [billing, setBilling] = useState<'monthly' | 'yearly'>('monthly')
 
   return (
-    <section id="pricing" className="section-padding bg-white">
-      <div className="container-page">
+    <section id="pricing" className="relative section-padding bg-white overflow-hidden">
+      <div className="absolute inset-0 bg-mesh-glow-soft" aria-hidden="true" />
+      <div className="container-page relative">
         <AnimatedSection className="text-center">
           <span className="eyebrow justify-center mb-4">Simple, transparent pricing</span>
-          <h2 className="section-heading">Plans that grow with your team</h2>
+          <h2 className="section-heading">
+            Plans that <span className="text-gradient-brand">grow with your team</span>
+          </h2>
           <p className="section-subtitle">
             Start free, upgrade when you need more. No hidden fees, cancel any time.
           </p>
         </AnimatedSection>
 
         {/* Billing toggle */}
-        <div className="flex items-center justify-center gap-4 mb-12">
-          <span className={`text-sm font-medium ${billing === 'monthly' ? 'text-ink-900' : 'text-ink-400'}`}>
+        <div className="flex items-center justify-center gap-4 mb-16">
+          <span className={`text-sm font-medium transition-colors ${billing === 'monthly' ? 'text-ink-900' : 'text-ink-400'}`}>
             Monthly
           </span>
           <button
@@ -33,12 +36,12 @@ export default function Pricing() {
           >
             <motion.span
               layout
-              className="w-6 h-6 rounded-full bg-brand-500 shadow-md"
+              className="w-6 h-6 rounded-full bg-gradient-brand shadow-md"
               animate={{ x: billing === 'yearly' ? 24 : 0 }}
               transition={{ type: 'spring', stiffness: 500, damping: 30 }}
             />
           </button>
-          <span className={`text-sm font-medium ${billing === 'yearly' ? 'text-ink-900' : 'text-ink-400'}`}>
+          <span className={`text-sm font-medium transition-colors ${billing === 'yearly' ? 'text-ink-900' : 'text-ink-400'}`}>
             Yearly
           </span>
           <span className="text-xs font-semibold text-emerald-600 bg-emerald-50 border border-emerald-100 rounded-full px-2.5 py-1">

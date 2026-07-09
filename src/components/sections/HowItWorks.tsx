@@ -19,7 +19,9 @@ export default function HowItWorks() {
       <div className="container-page">
         <AnimatedSection className="text-center">
           <span className="eyebrow justify-center mb-4">Get started in minutes</span>
-          <h2 className="section-heading">Three steps to your first automation</h2>
+          <h2 className="section-heading">
+            Three steps to your <span className="text-gradient-brand">first automation</span>
+          </h2>
           <p className="section-subtitle">
             No onboarding calls, no setup fees. Most teams have their first workflow live the same day they
             sign up.
@@ -30,7 +32,7 @@ export default function HowItWorks() {
           {/* Connecting line (desktop only) */}
           <div className="hidden md:block absolute top-10 left-0 right-0 h-px">
             <div className="container-page h-px relative">
-              <div className="absolute left-[16.6%] right-[16.6%] top-0 h-px bg-ink-200" />
+              <div className="absolute left-[16.6%] right-[16.6%] top-0 h-px bg-gradient-to-r from-ink-200 via-brand-200 to-ink-200" />
             </div>
           </div>
 
@@ -45,15 +47,16 @@ export default function HowItWorks() {
                 whileInView="visible"
                 viewport={{ once: true, amount: 0.3 }}
                 transition={{ duration: 0.6, delay: index * 0.15, ease: 'easeOut' }}
-                className="relative text-center md:text-left"
+                whileHover={{ y: -4 }}
+                className="relative text-center md:text-left group"
               >
-                <div className="relative z-10 w-20 h-20 mx-auto md:mx-0 rounded-2xl bg-ink-900 text-spark flex items-center justify-center mb-6 shadow-glow">
+                <div className="relative z-10 w-20 h-20 mx-auto md:mx-0 rounded-2xl bg-ink-900 text-spark flex items-center justify-center mb-6 shadow-glow group-hover:shadow-glow-lg transition-shadow duration-300">
                   <Icon className="w-8 h-8" />
-                  <span className="absolute -top-2 -right-2 w-7 h-7 rounded-full bg-spark text-ink-900 text-xs font-bold flex items-center justify-center font-mono">
+                  <span className="absolute -top-2 -right-2 w-7 h-7 rounded-full bg-spark text-ink-900 text-xs font-bold flex items-center justify-center font-mono ring-4 ring-surface-light">
                     {step.number}
                   </span>
                 </div>
-                <h3 className="text-lg font-semibold text-ink-900 mb-2">{step.title}</h3>
+                <h3 className="text-lg font-semibold text-ink-900 mb-2 tracking-tight">{step.title}</h3>
                 <p className="text-sm text-ink-400 leading-relaxed max-w-xs mx-auto md:mx-0">
                   {step.description}
                 </p>

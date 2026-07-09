@@ -13,30 +13,25 @@ export default function PricingCard({ plan, billing }: PricingCardProps) {
   const price = plan.price[billing]
   const showPrice = plan.period !== 'custom pricing' && plan.period !== 'forever'
 
-  return (
+  const content = (
     <motion.div
       className={`relative rounded-2xl p-8 flex flex-col h-full ${
         plan.highlighted
-          ? 'bg-ink-900 text-white shadow-glow lg:scale-105 border border-brand-500/40'
-          : 'bg-white border border-ink-100 shadow-sm'
+          ? 'bg-ink-900 text-white'
+          : 'bg-white border border-ink-100 shadow-soft hover:shadow-lift hover:border-brand-200/70'
       }`}
-      whileHover={{ scale: plan.highlighted ? 1.07 : 1.02 }}
-      animate={plan.highlighted ? { scale: [1, 1.015, 1] } : undefined}
-      transition={
-        plan.highlighted
-          ? { scale: { duration: 3, repeat: Infinity, ease: 'easeInOut' } }
-          : { duration: 0.2 }
-      }
+      whileHover={{ y: plan.highlighted ? -6 : -4 }}
+      transition={{ duration: 0.25, ease: 'easeOut' }}
     >
       {plan.highlighted && (
-        <div className="absolute -top-3 left-1/2 -translate-x-1/2">
+        <div className="absolute -top-3 left-1/2 -translate-x-1/2 z-10">
           <Badge variant="amber" className="bg-spark text-ink-900 border-none shadow-md uppercase tracking-wide">
             Most popular
           </Badge>
         </div>
       )}
 
-      <h3 className={`text-xl font-semibold mb-1 ${plan.highlighted ? 'text-white' : 'text-ink-900'}`}>
+      <h3 className={`text-xl font-semibold mb-1 tracking-tight ${plan.highlighted ? 'text-white' : 'text-ink-900'}`}>
         {plan.name}
       </h3>
       <p className={`text-sm mb-6 ${plan.highlighted ? 'text-ink-200' : 'text-ink-400'}`}>{plan.description}</p>
@@ -44,7 +39,7 @@ export default function PricingCard({ plan, billing }: PricingCardProps) {
       <div className="mb-6">
         {showPrice ? (
           <div className="flex items-end gap-1">
-            <span className={`text-4xl font-bold ${plan.highlighted ? 'text-white' : 'text-ink-900'}`}>
+            <span className={`text-4xl font-bold tracking-tight ${plan.highlighted ? 'text-white' : 'text-ink-900'}`}>
               ${price}
             </span>
             <span className={`text-sm pb-1 ${plan.highlighted ? 'text-ink-300' : 'text-ink-400'}`}>
@@ -52,7 +47,7 @@ export default function PricingCard({ plan, billing }: PricingCardProps) {
             </span>
           </div>
         ) : (
-          <div className={`text-2xl font-bold ${plan.highlighted ? 'text-white' : 'text-ink-900'}`}>
+          <div className={`text-2xl font-bold tracking-tight ${plan.highlighted ? 'text-white' : 'text-ink-900'}`}>
             {plan.period === 'forever' ? '$0' : 'Custom'}
             <span className={`block text-sm font-normal mt-1 ${plan.highlighted ? 'text-ink-300' : 'text-ink-400'}`}>
               {plan.period}
@@ -76,11 +71,27 @@ export default function PricingCard({ plan, billing }: PricingCardProps) {
       <Button
         variant={plan.highlighted ? 'primary' : 'outline'}
         className={`w-full ${
-          plan.highlighted ? 'bg-spark text-ink-900 hover:bg-spark-light shadow-none' : ''
+          plan.highlighted
+            ? 'bg-spark bg-none text-ink-900 hover:bg-spark-light shadow-[0_8px_24px_-6px_rgba(245,180,0,0.4)] hover:shadow-[0_12px_32px_-6px_rgba(245,180,0,0.55)]'
+            : ''
         }`}
       >
         {plan.cta}
       </Button>
     </motion.div>
+  )
+
+  if (!plan.highlighted) return content
+
+  return (
+    <div className="relative lg:-translate-y-4">
+      {/* Ambient glow behind the highlighted plan */}
+      <div
+        className="absolute -inset-4 rounded-[2rem] bg-gradient-brand opacity-25 blur-2xl"
+        aria-hidden="true"
+      />
+      {/* Gradient border */}
+      <div className="relative rounded-2xl p-px bg-gradient-brand shadow-glow-lg">{content}</div>
+    </div>
   )
 }
