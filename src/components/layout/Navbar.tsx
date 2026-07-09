@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { Menu, X, Zap } from 'lucide-react'
 import { navItems, siteConfig } from '../../data/content'
@@ -8,8 +8,22 @@ import Button from '../ui/Button'
 export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false)
   const scrolled = useScrolled()
+  const menuButtonRef = useRef<HTMLButtonElement>(null)
 
   const handleLinkClick = () => setMobileOpen(false)
+
+  // Escape closes the mobile menu and returns focus to the toggle button
+  useEffect(() => {
+    if (!mobileOpen) return
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setMobileOpen(false)
+        menuButtonRef.current?.focus()
+      }
+    }
+    document.addEventListener('keydown', handleKeyDown)
+    return () => document.removeEventListener('keydown', handleKeyDown)
+  }, [mobileOpen])
 
   return (
     <motion.header
@@ -66,12 +80,15 @@ export default function Navbar() {
 
         {/* Mobile hamburger */}
         <button
+          type="button"
+          ref={menuButtonRef}
           className={`md:hidden p-2.5 -mr-2.5 rounded-lg transition-colors duration-300 ${
             scrolled ? 'text-ink-700 hover:bg-ink-50' : 'text-white hover:bg-white/10'
           }`}
           onClick={() => setMobileOpen((prev) => !prev)}
           aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
           aria-expanded={mobileOpen}
+          aria-controls="mobile-menu"
         >
           {mobileOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
         </button>
@@ -81,6 +98,7 @@ export default function Navbar() {
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
+            id="mobile-menu"
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: 'auto', opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}

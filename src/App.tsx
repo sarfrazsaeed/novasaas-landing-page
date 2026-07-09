@@ -17,8 +17,11 @@ function App() {
       transition={{ duration: 0.5 }}
       className="min-h-screen bg-white"
     >
+      <a href="#main-content" className="skip-link">
+        Skip to content
+      </a>
       <Navbar />
-      <main>
+      <main id="main-content" tabIndex={-1} className="focus:outline-none">
         <Hero />
         <Features />
         <HowItWorks />

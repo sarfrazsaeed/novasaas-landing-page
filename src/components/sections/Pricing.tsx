@@ -44,7 +44,7 @@ export default function Pricing() {
           <span className={`text-sm font-medium transition-colors ${billing === 'yearly' ? 'text-ink-900' : 'text-ink-400'}`}>
             Yearly
           </span>
-          <span className="text-xs font-semibold text-emerald-600 bg-emerald-50 border border-emerald-100 rounded-full px-2.5 py-1">
+          <span className="text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-100 rounded-full px-2.5 py-1">
             Save ~17%
           </span>
         </div>

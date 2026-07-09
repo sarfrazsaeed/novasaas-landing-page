@@ -64,13 +64,13 @@ export default function Footer() {
         </div>
 
         <div className="mt-14 pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="text-xs text-ink-400 text-center sm:text-left">
+          <p className="text-xs text-ink-300 text-center sm:text-left">
             &copy; {new Date().getFullYear()} {siteConfig.name}. All rights reserved.
           </p>
 
           <div className="flex items-center gap-4">
             {footerLinks.legal.map((link) => (
-              <a key={link.label} href={link.href} className="text-xs text-ink-400 hover:text-white transition-colors">
+              <a key={link.label} href={link.href} className="text-xs text-ink-300 hover:text-white transition-colors">
                 {link.label}
               </a>
             ))}
