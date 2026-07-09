@@ -2,6 +2,11 @@ import { motion } from 'framer-motion'
 import { steps } from '../../data/content'
 import AnimatedSection from '../ui/AnimatedSection'
 
+/**
+ * Each step card enters from the direction it sits in the row (left card
+ * slides in from the left, etc.) so the animation echoes the layout instead
+ * of every card using the same generic fade.
+ */
 const cardVariants = {
   hidden: (custom: 'left' | 'center' | 'right') => ({
     opacity: 0,

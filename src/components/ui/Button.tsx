@@ -1,13 +1,13 @@
 import { motion } from 'framer-motion'
-import type { ButtonProps } from '../../types'
+import type { ButtonProps, ButtonVariant, ButtonSize } from '../../types'
 
-const variantClasses: Record<string, string> = {
+const variantClasses: Record<ButtonVariant, string> = {
   primary: 'btn-primary',
   outline: 'btn-outline',
   ghost: 'btn-ghost-outline',
 }
 
-const sizeClasses: Record<string, string> = {
+const sizeClasses: Record<ButtonSize, string> = {
   sm: 'text-sm px-4 py-2',
   md: '',
   lg: 'text-lg px-8 py-4',

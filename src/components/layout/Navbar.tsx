@@ -5,6 +5,11 @@ import { navItems, siteConfig } from '../../data/content'
 import { useScrolled } from '../../hooks/useScrollAnimation'
 import Button from '../ui/Button'
 
+/**
+ * Fixed header that switches from a transparent overlay (over the dark
+ * Hero) to an opaque blurred bar once the page scrolls, and collapses nav
+ * links into a slide-down menu on mobile.
+ */
 export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false)
   const scrolled = useScrolled()

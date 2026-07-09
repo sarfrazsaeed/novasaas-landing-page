@@ -67,8 +67,10 @@ export interface AnimatedSectionProps {
   className?: string
 }
 
+export type BadgeVariant = 'blue' | 'green' | 'purple' | 'amber'
+
 export interface BadgeProps {
   children: ReactNode
-  variant?: 'blue' | 'green' | 'purple' | 'amber'
+  variant?: BadgeVariant
   className?: string
 }

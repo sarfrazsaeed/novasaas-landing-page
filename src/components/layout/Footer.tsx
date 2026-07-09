@@ -105,7 +105,12 @@ export default function Footer() {
   )
 }
 
-function FooterColumn({ title, links }: { title: string; links: { label: string; href: string }[] }) {
+interface FooterColumnProps {
+  title: string
+  links: { label: string; href: string }[]
+}
+
+function FooterColumn({ title, links }: FooterColumnProps) {
   return (
     <div>
       <h3 className="text-sm font-semibold text-white mb-4">{title}</h3>

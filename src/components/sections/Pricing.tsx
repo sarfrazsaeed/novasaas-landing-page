@@ -2,11 +2,19 @@ import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { pricingPlans } from '../../data/content'
 import PricingCard from '../ui/PricingCard'
+import PricingCardSkeleton from '../ui/PricingCardSkeleton'
 import AnimatedSection from '../ui/AnimatedSection'
 import { staggerContainer, fadeInUp } from '../../hooks/useScrollAnimation'
+import { useMockLoading } from '../../hooks/useMockLoading'
 
+/**
+ * Pricing grid with a monthly/yearly billing toggle. Cards render skeleton
+ * placeholders briefly on mount to mimic the loading state a real pricing
+ * API would have.
+ */
 export default function Pricing() {
   const [billing, setBilling] = useState<'monthly' | 'yearly'>('monthly')
+  const loading = useMockLoading()
 
   return (
     <section id="pricing" className="relative section-padding bg-white overflow-hidden">
@@ -56,11 +64,17 @@ export default function Pricing() {
           viewport={{ once: true, amount: 0.1 }}
           className="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8 items-center"
         >
-          {pricingPlans.map((plan) => (
-            <motion.div key={plan.name} variants={fadeInUp} transition={{ duration: 0.5 }}>
-              <PricingCard plan={plan} billing={billing} />
-            </motion.div>
-          ))}
+          {loading
+            ? pricingPlans.map((plan) => (
+                <motion.div key={plan.name} variants={fadeInUp} transition={{ duration: 0.5 }}>
+                  <PricingCardSkeleton />
+                </motion.div>
+              ))
+            : pricingPlans.map((plan) => (
+                <motion.div key={plan.name} variants={fadeInUp} transition={{ duration: 0.5 }}>
+                  <PricingCard plan={plan} billing={billing} />
+                </motion.div>
+              ))}
         </motion.div>
       </div>
     </section>

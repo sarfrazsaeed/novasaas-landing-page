@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion'
-import { ArrowRight, PlayCircle, CheckCircle2, Mail, Slack, FileSpreadsheet } from 'lucide-react'
+import { ArrowRight, PlayCircle, CheckCircle2, Mail, Slack, FileSpreadsheet, type LucideIcon } from 'lucide-react'
 import { hero } from '../../data/content'
 import Button from '../ui/Button'
 import Badge from '../ui/Badge'
@@ -144,22 +144,27 @@ function WorkflowGraphic() {
         <path d="M90 210 C 200 210, 200 210, 300 210" stroke="#4F46E5" strokeOpacity="0.35" strokeWidth="2" fill="none" />
         <path d="M90 340 C 220 340, 220 210, 300 210" stroke="#F5B400" strokeOpacity="0.35" strokeWidth="2" fill="none" />
 
-        {/* animated pulses — travel along each connecting curve via cx/cy keyframes */}
+        {/* animated pulses — travel along each connecting curve via cx/cy keyframes.
+            `initial` (Framer Motion's mount-value API) matches the first keyframe
+            so cx/cy are always valid SVG attributes, never briefly unset. */}
         <motion.circle
           r="4"
           fill="#7C3AED"
+          initial={{ cx: 90, cy: 80 }}
           animate={{ cx: [90, 220, 300], cy: [80, 80, 210] }}
           transition={{ duration: 2.4, repeat: Infinity, ease: 'easeInOut', delay: 0 }}
         />
         <motion.circle
           r="4"
           fill="#4F46E5"
+          initial={{ cx: 90, cy: 210 }}
           animate={{ cx: [90, 200, 300], cy: [210, 210, 210] }}
           transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut', delay: 0.6 }}
         />
         <motion.circle
           r="4"
           fill="#F5B400"
+          initial={{ cx: 90, cy: 340 }}
           animate={{ cx: [90, 220, 300], cy: [340, 340, 210] }}
           transition={{ duration: 2.6, repeat: Infinity, ease: 'easeInOut', delay: 1.2 }}
         />
@@ -189,17 +194,14 @@ function WorkflowGraphic() {
   )
 }
 
-function FloatingNode({
-  className,
-  icon: Icon,
-  label,
-  delay,
-}: {
+interface FloatingNodeProps {
   className: string
-  icon: typeof Mail
+  icon: LucideIcon
   label: string
   delay: number
-}) {
+}
+
+function FloatingNode({ className, icon: Icon, label, delay }: FloatingNodeProps) {
   return (
     <motion.div
       animate={{ y: [0, -8, 0] }}

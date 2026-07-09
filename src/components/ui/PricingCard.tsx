@@ -9,6 +9,11 @@ interface PricingCardProps {
   billing: 'monthly' | 'yearly'
 }
 
+/**
+ * Renders a single plan. The "highlighted" plan gets a gradient border and
+ * ambient glow wrapper (rendered as a separate branch below) to visually
+ * lift it out of the grid as the recommended choice.
+ */
 export default function PricingCard({ plan, billing }: PricingCardProps) {
   const price = plan.price[billing]
   const showPrice = plan.period !== 'custom pricing' && plan.period !== 'forever'

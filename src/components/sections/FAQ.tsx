@@ -4,6 +4,10 @@ import { ChevronDown } from 'lucide-react'
 import { faqItems } from '../../data/content'
 import AnimatedSection from '../ui/AnimatedSection'
 
+/**
+ * Single-open accordion (opening one question closes any other) with the
+ * first item expanded by default so the panel structure is visible on load.
+ */
 export default function FAQ() {
   const [openIndex, setOpenIndex] = useState<number | null>(0)
   const triggerRefs = useRef<(HTMLButtonElement | null)[]>([])

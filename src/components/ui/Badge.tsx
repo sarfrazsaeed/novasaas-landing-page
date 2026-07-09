@@ -1,6 +1,6 @@
-import type { BadgeProps } from '../../types'
+import type { BadgeVariant, BadgeProps } from '../../types'
 
-const variantClasses: Record<string, string> = {
+const variantClasses: Record<BadgeVariant, string> = {
   blue: 'bg-brand-50 text-brand-700 border border-brand-100',
   green: 'bg-emerald-50 text-emerald-700 border border-emerald-100',
   purple: 'bg-violet-50 text-violet-700 border border-violet-100',
