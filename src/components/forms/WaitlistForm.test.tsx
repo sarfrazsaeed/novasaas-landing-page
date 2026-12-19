@@ -11,7 +11,9 @@ describe('WaitlistForm', () => {
 
     await user.click(screen.getByRole('button', { name: /join the waitlist/i }))
 
-    expect(await screen.findByRole('alert')).toHaveTextContent(/enter your email/i)
+    expect(await screen.findByRole('alert')).toHaveTextContent(
+      /enter your email/i,
+    )
   })
 
   it('shows a validation error for an invalid email', async () => {
@@ -28,7 +30,10 @@ describe('WaitlistForm', () => {
     const user = userEvent.setup()
     let resolveSubmit: () => void = () => {}
     vi.spyOn(mockApi, 'mockJoinWaitlist').mockImplementation(
-      () => new Promise((resolve) => { resolveSubmit = resolve }),
+      () =>
+        new Promise((resolve) => {
+          resolveSubmit = resolve
+        }),
     )
 
     render(<WaitlistForm />)
@@ -41,7 +46,9 @@ describe('WaitlistForm', () => {
 
     resolveSubmit()
 
-    expect(await screen.findByRole('status')).toHaveTextContent(/you.re on the list/i)
+    expect(await screen.findByRole('status')).toHaveTextContent(
+      /demo complete/i,
+    )
     expect(mockApi.mockJoinWaitlist).toHaveBeenCalledWith('jane@example.com')
   })
 })
