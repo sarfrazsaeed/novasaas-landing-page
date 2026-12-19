@@ -1,37 +1,43 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import {
   ArrowDown,
   ArrowRight,
   ArrowUpRight,
-  BarChart3,
   Bell,
   Check,
   ChevronDown,
+  Circle,
   Command,
   FileText,
   GitBranch,
   Layers3,
   Menu,
-  MousePointer2,
   Plus,
   Sparkles,
   Users,
-  Workflow,
   X,
   Zap,
+  Activity,
+  Box,
+  CircleDot,
+  Globe2,
+  Mail,
+  Play,
+  ShieldCheck,
+  Workflow,
 } from 'lucide-react'
 import WorkflowPreview from './components/sections/WorkflowPreview'
 import WaitlistForm from './components/forms/WaitlistForm'
 
 const nav = [
   { label: 'Product', href: '#features' },
-  { label: 'How it works', href: '#how-it-works' },
+  { label: 'Workflows', href: '#demo' },
   { label: 'Pricing', href: '#pricing' },
 ]
 const plans = [
   {
     name: 'Starter',
-    description: 'For exploring your first automations.',
+    description: 'Get your first workflows moving.',
     monthly: 0,
     annual: 0,
     actions: [
@@ -43,7 +49,7 @@ const plans = [
   },
   {
     name: 'Pro',
-    description: 'For teams ready to automate more.',
+    description: 'Power your entire team.',
     monthly: 29,
     annual: 24,
     actions: [
@@ -56,7 +62,7 @@ const plans = [
   },
   {
     name: 'Scale',
-    description: 'For more complex operations.',
+    description: 'More control for complex operations.',
     monthly: 79,
     annual: 65,
     actions: [
@@ -71,11 +77,11 @@ const plans = [
 const questions = [
   [
     'Is NovaSaaS a real automation service?',
-    'NovaSaaS is a frontend portfolio concept. The sample workflows, pricing and reporting are designed to demonstrate the product experience; they do not connect to live services, accept payments or run external automation.',
+    'NovaSaaS is a frontend portfolio concept. The sample workflows, pricing and reporting demonstrate a product experience; they do not connect to live services, accept payments or run external automation.',
   ],
   [
     'Do I need to write code?',
-    'The concept is designed for a visual, no-code workflow. Try the interactive preview above to see how a trigger, condition and action fit together.',
+    'The concept is designed for a visual, no-code workflow. Try the interactive studio above to see how triggers, conditions and actions fit together.',
   ],
   [
     'Can I try a sample without signing up?',
@@ -90,14 +96,90 @@ const questions = [
     'The form demonstrates validation and a simulated submission. It does not send or retain your email.',
   ],
 ]
+
 function Brand() {
   return (
     <a href="#top" className="brand" aria-label="NovaSaaS home">
-      <span className="brand-mark">
-        <Command size={24} strokeWidth={2.8} />
+      <span className="brand-mark" aria-hidden="true">
+        <i />
+        <i />
+        <i />
       </span>
-      Nova<span>SaaS</span>
+      nova<span>saas.</span>
     </a>
+  )
+}
+
+function MetricChart() {
+  const bars = [
+    28, 45, 32, 57, 39, 61, 56, 72, 60, 85, 78, 100, 83, 93, 76, 91, 88, 99, 92,
+    100,
+  ]
+  return (
+    <div className="metric-visual">
+      <div className="chart-title">
+        <span>
+          <Activity size={15} /> Workflow activity
+        </span>
+        <small>Last 7 days · Demo</small>
+      </div>
+      <div className="metric-number">
+        98.4<span>%</span>
+        <small>
+          <ArrowUpRight size={13} /> 4.2%
+        </small>
+      </div>
+      <p>Successful runs</p>
+      <div className="chart-wrap">
+        <div className="chart-axis">
+          <span>100%</span>
+          <span>50%</span>
+          <span>0%</span>
+        </div>
+        <div className="chart-bars">
+          {bars.map((bar, i) => (
+            <i
+              key={i}
+              style={{ height: bar + '%', animationDelay: i * 35 + 'ms' }}
+            />
+          ))}
+        </div>
+      </div>
+      <div className="chart-labels">
+        <span>Mon</span>
+        <span>Wed</span>
+        <span>Fri</span>
+        <span>Sun</span>
+      </div>
+    </div>
+  )
+}
+
+function Connections() {
+  const nodes = [
+    { icon: Mail, name: 'Email', className: 'node-a' },
+    { icon: FileText, name: 'Forms', className: 'node-b' },
+    { icon: Users, name: 'CRM', className: 'node-c' },
+    { icon: Bell, name: 'Alerts', className: 'node-d' },
+  ]
+  return (
+    <div
+      className="connection-visual"
+      aria-label="Illustration of connected workflow tools"
+    >
+      <div className="connection-orbit orbit-one" />
+      <div className="connection-orbit orbit-two" />
+      <div className="connection-orbit orbit-three" />
+      <div className="connection-hub">
+        <Command size={35} />
+      </div>
+      {nodes.map((n) => (
+        <div key={n.name} className={'connection-node ' + n.className}>
+          <n.icon size={19} />
+          <span>{n.name}</span>
+        </div>
+      ))}
+    </div>
   )
 }
 
@@ -105,6 +187,28 @@ function App() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [annual, setAnnual] = useState(false)
   const [openFaq, setOpenFaq] = useState<number | null>(0)
+  useEffect(() => {
+    if (
+      typeof IntersectionObserver === 'undefined' ||
+      window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches
+    )
+      return
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('section-arrived')
+            observer.unobserve(entry.target)
+          }
+        })
+      },
+      { threshold: 0.13 },
+    )
+    document
+      .querySelectorAll('[data-reveal]')
+      .forEach((el) => observer.observe(el))
+    return () => observer.disconnect()
+  }, [])
   return (
     <div id="top" className="nova-site">
       <a href="#main-content" className="skip-link">
@@ -122,10 +226,10 @@ function App() {
           </nav>
           <div className="header-actions">
             <a href="#demo" className="header-demo">
-              Live demo <ArrowUpRight size={15} />
+              Live demo <ArrowUpRight size={14} />
             </a>
-            <a href="#start" className="button button-dark">
-              Get started <ArrowRight size={17} />
+            <a href="#start" className="button button-primary">
+              Get started <ArrowRight size={16} />
             </a>
           </div>
           <button
@@ -144,11 +248,7 @@ function App() {
             id="mobile-navigation"
             aria-label="Mobile navigation"
           >
-            {[
-              ...nav,
-              { label: 'Live demo', href: '#demo' },
-              { label: 'Get started', href: '#start' },
-            ].map((link) => (
+            {[...nav, { label: 'Get started', href: '#start' }].map((link) => (
               <a
                 key={link.href}
                 href={link.href}
@@ -162,223 +262,251 @@ function App() {
         )}
       </header>
       <main id="main-content" tabIndex={-1}>
-        <section className="hero page-container">
-          <div className="hero-copy">
-            <span className="hero-label">
-              <span className="status-dot" /> THE WORKFLOW PLATFORM CONCEPT
-            </span>
-            <h1>
-              Make work
-              <br className="desktop-break" /> flow
-              <span className="hero-period">.</span>
-              <br /> <span className="hero-muted">Not pile up.</span>
-            </h1>
-            <p>
-              Connect the dots between your tools, automate the repetitive, and
-              create space for the work that moves you forward.
-            </p>
-            <div className="hero-actions">
-              <a href="#demo" className="button button-lime">
-                Explore the demo <ArrowRight size={20} />
-              </a>
-              <a href="#features" className="button button-text">
-                Discover features <ArrowDown size={16} />
+        <section className="hero" aria-labelledby="hero-title">
+          <div className="hero-visual" aria-hidden="true">
+            <div className="hero-art" />
+            <div className="hero-shade" />
+            <div className="visual-grid" />
+          </div>
+          <div className="page-container hero-inner">
+            <div className="hero-copy">
+              <div className="hero-kicker">
+                <Sparkles size={15} /> INTELLIGENT WORKFLOW AUTOMATION
+              </div>
+              <h1 id="hero-title">
+                Work in
+                <br />
+                perfect <em>motion.</em>
+              </h1>
+              <p>
+                Orchestrate your tools, teams and tasks in one fluid workspace.
+                Less busywork. More room for the extraordinary.
+              </p>
+              <div className="hero-actions">
+                <a href="#demo" className="button button-primary">
+                  Explore the studio <ArrowRight size={19} />
+                </a>
+                <a href="#features" className="button button-secondary">
+                  <Play size={15} fill="currentColor" /> Discover product
+                </a>
+              </div>
+              <span className="hero-note">
+                <span className="live-dot" /> Interactive product concept · No
+                sign-up needed
+              </span>
+            </div>
+            <div className="hero-footer">
+              <span>EXPLORE THE WORKFLOW STUDIO</span>
+              <a
+                href="#demo"
+                aria-label="Scroll to interactive workflow studio"
+              >
+                <ArrowDown size={19} />
               </a>
             </div>
-            <div className="hero-meta">
-              <span>
-                <Check size={15} /> No sign-up to explore
-              </span>
-              <span>
-                <Check size={15} /> Interactive preview
-              </span>
-            </div>
-          </div>
-          <WorkflowPreview />
-        </section>
-        <section
-          className="use-case-strip page-container"
-          aria-label="Example use cases"
-        >
-          <div>
-            <span className="small-label">BUILT AROUND YOUR WORK</span>
-            <p>One workflow. Many possibilities.</p>
-          </div>
-          <div className="use-case-items">
-            <span>
-              <Users /> Operations
-            </span>
-            <span>
-              <Sparkles /> Marketing
-            </span>
-            <span>
-              <Bell /> Support
-            </span>
-            <span>
-              <FileText /> Sales
-            </span>
           </div>
         </section>
-        <section id="features" className="section page-container">
-          <div className="section-intro">
+        <section id="demo" className="studio-section page-container">
+          <div className="section-top" data-reveal>
             <div>
-              <span className="section-kicker">THE PRODUCT</span>
+              <span className="section-kicker">
+                <CircleDot size={13} /> THE WORKFLOW STUDIO
+              </span>
               <h2>
-                Everything in sync.
-                <br /> Nothing in the way.
+                See the moving parts.
+                <br />
+                <span>Make them work together.</span>
               </h2>
             </div>
             <p>
-              From the first trigger to the last handoff, a calmer way to
-              connect your team's work.
+              Choose a workflow, inspect any step, then run it. Experience the
+              control of a visual automation workspace.
             </p>
           </div>
-          <div className="feature-grid">
-            <article className="feature feature-large">
-              <span className="feature-icon">
-                <Workflow size={23} />
-              </span>
-              <h3>Build visually.</h3>
-              <p>
-                Map your processes with triggers, conditions and actions in one
-                intuitive workspace.
-              </p>
-              <div className="builder-art" aria-hidden="true">
-                <div className="builder-node">
-                  <Zap size={19} /> New event <span>01</span>
-                </div>
-                <div className="builder-connector" />
-                <div className="builder-node builder-center">
-                  <GitBranch size={19} /> Apply rule <span>02</span>
-                </div>
-                <div className="builder-branch">
-                  <div />
-                  <div />
-                </div>
-                <div className="builder-pair">
-                  <div>
-                    <Check size={16} /> Approve
-                  </div>
-                  <div>
-                    <Bell size={16} /> Notify
-                  </div>
-                </div>
-                <span className="builder-cursor">
-                  <MousePointer2 size={16} fill="currentColor" /> Edit flow
-                </span>
-              </div>
-            </article>
-            <article className="feature feature-blue">
-              <span className="feature-icon">
-                <BarChart3 size={23} />
-              </span>
-              <h3>Know what runs.</h3>
-              <p>Make activity visible with clear run history and reporting.</p>
-              <div className="analytics-art">
-                <div>
-                  <small>EXAMPLE SUCCESS RATE</small>
-                  <strong>
-                    98.4<span>%</span>
-                  </strong>
-                  <span className="trend">
-                    <ArrowUpRight size={13} /> 4.2%
-                  </span>
-                </div>
-                <div className="large-chart" aria-hidden="true">
-                  {[35, 49, 42, 64, 54, 72, 60, 84, 77, 91, 82, 100].map(
-                    (value, i) => (
-                      <i key={i} style={{ height: value + '%' }} />
-                    ),
-                  )}
-                </div>
-                <small>Sample reporting data</small>
-              </div>
-            </article>
-            <article className="feature feature-lime">
-              <span className="feature-icon">
-                <Layers3 size={23} />
-              </span>
-              <h3>Keep it connected.</h3>
-              <p>
-                Bring forms, inboxes, projects and team updates into the same
-                workflow.
-              </p>
-              <div className="connect-art" aria-hidden="true">
-                <span>
-                  <FileText />
-                </span>
-                <span>
-                  <Users />
-                </span>
-                <span className="connect-main">
-                  <Command size={38} />
-                </span>
-                <span>
-                  <Bell />
-                </span>
-                <span>
-                  <Zap />
-                </span>
-              </div>
-            </article>
+          <WorkflowPreview />
+          <div className="studio-foot">
+            <span>
+              <span className="live-dot" /> Sandbox · All runs are local
+              simulations
+            </span>
+            <span>
+              Switch templates to explore different workflows{' '}
+              <ArrowUpRight size={13} />
+            </span>
           </div>
         </section>
-        <section id="how-it-works" className="how-section">
-          <div className="page-container section">
-            <div className="section-intro">
-              <div>
-                <span className="section-kicker">HOW IT WORKS</span>
-                <h2>
-                  Less managing.
-                  <br /> More momentum.
-                </h2>
+        <section
+          className="teams-band page-container"
+          aria-label="Example teams"
+        >
+          <p>Built for the way your team works.</p>
+          <div className="team-list">
+            {[
+              { icon: Layers3, name: 'Operations' },
+              { icon: Sparkles, name: 'Marketing' },
+              { icon: Bell, name: 'Support' },
+              { icon: Users, name: 'Sales' },
+            ].map((team) => (
+              <span key={team.name}>
+                <team.icon size={23} />
+                {team.name}
+              </span>
+            ))}
+          </div>
+        </section>
+        <section id="features" className="section page-container">
+          <div className="section-top" data-reveal>
+            <div>
+              <span className="section-kicker">
+                <Box size={14} /> THE PLATFORM
+              </span>
+              <h2>
+                Clarity at every step.
+                <br />
+                <span>Complexity, out of sight.</span>
+              </h2>
+            </div>
+            <p>
+              Everything you need to design precise, observable workflows
+              without losing the bigger picture.
+            </p>
+          </div>
+          <div className="bento-grid">
+            <article data-reveal className="bento-card bento-builder">
+              <div className="bento-copy">
+                <span className="feature-icon">
+                  <Workflow size={20} />
+                </span>
+                <h3>Design without friction.</h3>
+                <p>
+                  Build with clear triggers, branching decisions and actions
+                  that fit together naturally.
+                </p>
               </div>
-              <p>
-                Three simple building blocks make the automation experience easy
-                to understand.
-              </p>
-            </div>
-            <div className="how-grid">
-              {[
-                {
-                  icon: Layers3,
-                  name: 'Connect',
-                  text: 'Choose the source of an event, from an intake form to a scheduled update.',
-                },
-                {
-                  icon: GitBranch,
-                  name: 'Configure',
-                  text: 'Add a condition to determine what happens next and where the information goes.',
-                },
-                {
-                  icon: Zap,
-                  name: 'Run',
-                  text: 'Launch the flow and see each step complete in the interactive sandbox.',
-                },
-              ].map((step, index) => (
-                <article key={step.name}>
-                  <div className="how-card-top">
-                    <step.icon size={30} />
-                    <span>0{index + 1}</span>
+              <div className="builder-visual">
+                <div className="builder-toolbar">
+                  <span>
+                    <Circle size={9} fill="currentColor" /> Approval automation
+                  </span>
+                  <span>Sample flow</span>
+                </div>
+                <div className="builder-node">
+                  <span className="builder-icon">
+                    <Zap size={17} />
+                  </span>
+                  <div>
+                    <small>TRIGGER</small>
+                    <strong>New request</strong>
                   </div>
-                  <h3>{step.name}.</h3>
-                  <p>{step.text}</p>
-                </article>
-              ))}
-            </div>
-            <a className="button button-dark" href="#demo">
-              Try a sample workflow <ArrowRight size={18} />
-            </a>
+                  <span className="builder-tag">Form</span>
+                </div>
+                <div className="builder-line" />
+                <div className="builder-node builder-highlight">
+                  <span className="builder-icon">
+                    <GitBranch size={17} />
+                  </span>
+                  <div>
+                    <small>CONDITION</small>
+                    <strong>Budget approved?</strong>
+                  </div>
+                  <span className="builder-tag">Rule</span>
+                </div>
+                <div className="branch-line">
+                  <i />
+                  <i />
+                </div>
+                <div className="builder-branches">
+                  <div>
+                    <Check size={16} />
+                    <span>Approve</span>
+                  </div>
+                  <div>
+                    <Bell size={16} />
+                    <span>Review</span>
+                  </div>
+                </div>
+              </div>
+            </article>
+            <article data-reveal className="bento-card bento-metric">
+              <div className="bento-copy">
+                <span className="feature-icon">
+                  <Activity size={20} />
+                </span>
+                <h3>Know how work flows.</h3>
+                <p>See what ran, what passed, and where attention is needed.</p>
+              </div>
+              <MetricChart />
+            </article>
+            <article data-reveal className="bento-card bento-connect">
+              <div className="bento-copy">
+                <span className="feature-icon">
+                  <Globe2 size={20} />
+                </span>
+                <h3>One connected workspace.</h3>
+                <p>
+                  Move information between the tools your team already
+                  understands.
+                </p>
+              </div>
+              <Connections />
+            </article>
+            <article data-reveal className="bento-card bento-control">
+              <div className="bento-copy">
+                <span className="feature-icon">
+                  <ShieldCheck size={20} />
+                </span>
+                <h3>Control in the details.</h3>
+                <p>Review each step before a workflow moves on.</p>
+              </div>
+              <div className="log-visual">
+                <div>
+                  <span className="log-icon">
+                    <Check size={16} />
+                  </span>
+                  <span>
+                    <strong>Trigger received</strong>
+                    <small>Request validated</small>
+                  </span>
+                  <time>0.2s</time>
+                </div>
+                <div>
+                  <span className="log-icon">
+                    <Check size={16} />
+                  </span>
+                  <span>
+                    <strong>Condition matched</strong>
+                    <small>Rule evaluated</small>
+                  </span>
+                  <time>0.6s</time>
+                </div>
+                <div>
+                  <span className="log-icon">
+                    <Check size={16} />
+                  </span>
+                  <span>
+                    <strong>Action completed</strong>
+                    <small>Sample delivered</small>
+                  </span>
+                  <time>1.2s</time>
+                </div>
+              </div>
+            </article>
           </div>
         </section>
         <section
           id="pricing"
           className="page-container section pricing-section"
         >
-          <div className="section-intro">
+          <div className="section-top" data-reveal>
             <div>
-              <span className="section-kicker">PRICING CONCEPT</span>
-              <h2>Room to grow.</h2>
+              <span className="section-kicker">
+                <Layers3 size={14} /> FLEXIBLE BY DESIGN
+              </span>
+              <h2>Scale at your own pace.</h2>
+              <p className="price-intro">
+                Illustrative plans for every stage of a team's automation
+                journey.
+              </p>
             </div>
             <div className="billing" role="group" aria-label="Billing interval">
               <button aria-pressed={!annual} onClick={() => setAnnual(false)}>
@@ -393,11 +521,11 @@ function App() {
             {plans.map((plan, i) => (
               <article
                 key={plan.name}
-                className={`price-card ${i === 1 ? 'price-featured' : ''}`}
+                className={'price-card ' + (i === 1 ? 'price-featured' : '')}
               >
                 <div className="price-top">
                   <h3>{plan.name}</h3>
-                  {i === 1 && <span>Popular</span>}
+                  {i === 1 && <span>Most popular</span>}
                 </div>
                 <p>{plan.description}</p>
                 <div className="price-value">
@@ -414,14 +542,19 @@ function App() {
                 </p>
                 <a
                   href="#start"
-                  className={`button ${i === 1 ? 'button-lime' : 'button-outline'}`}
+                  className={
+                    'button ' +
+                    (i === 1 ? 'button-primary' : 'button-secondary')
+                  }
                 >
-                  Explore {plan.name} <ArrowRight size={17} />
+                  Explore {plan.name}
+                  <ArrowRight size={17} />
                 </a>
                 <ul>
                   {plan.actions.map((action) => (
                     <li key={action}>
-                      <Check size={17} /> {action}
+                      <Check size={17} />
+                      {action}
                     </li>
                   ))}
                 </ul>
@@ -431,51 +564,52 @@ function App() {
         </section>
         <section id="faq" className="page-container section faq-section">
           <div>
-            <span className="section-kicker">FAQ</span>
+            <span className="section-kicker">
+              <CircleDot size={14} /> FAQ
+            </span>
             <h2>
               Good questions.
-              <br /> Clear answers.
+              <br />
+              <span>Clear answers.</span>
             </h2>
-            <p>Everything you need to know about this product concept.</p>
+            <p>Everything you need to know about the NovaSaaS concept.</p>
           </div>
           <div className="faq-list">
-            {questions.map(([question, answer], index) => (
-              <article key={question}>
+            {questions.map(([q, a], i) => (
+              <article key={q}>
                 <h3>
                   <button
-                    aria-expanded={openFaq === index}
-                    aria-controls={`faq-answer-${index}`}
-                    onClick={() => setOpenFaq(openFaq === index ? null : index)}
+                    aria-expanded={openFaq === i}
+                    aria-controls={'faq-answer-' + i}
+                    onClick={() => setOpenFaq(openFaq === i ? null : i)}
                   >
-                    {question}
-                    {openFaq === index ? (
+                    {q}
+                    {openFaq === i ? (
                       <ChevronDown size={20} />
                     ) : (
                       <Plus size={20} />
                     )}
                   </button>
                 </h3>
-                <div id={`faq-answer-${index}`} hidden={openFaq !== index}>
-                  <p>{answer}</p>
+                <div id={'faq-answer-' + i} hidden={openFaq !== i}>
+                  <p>{a}</p>
                 </div>
               </article>
             ))}
           </div>
         </section>
         <section id="start" className="page-container cta-container">
-          <div className="cta">
-            <div className="cta-decoration" aria-hidden="true">
-              <Command size={310} strokeWidth={0.65} />
-            </div>
+          <div className="cta" data-reveal>
+            <div className="cta-art" aria-hidden="true" />
             <div>
-              <span className="section-kicker">THE NEXT STEP</span>
               <h2>
-                Make time for
-                <br /> what matters.
+                Make space
+                <br />
+                for <em>more.</em>
               </h2>
               <p>
-                Experience the signup flow. No account or subscription will be
-                created.
+                Explore the signup experience. No account or subscription will
+                be created.
               </p>
             </div>
             <div className="cta-form">
@@ -488,7 +622,7 @@ function App() {
       <footer className="page-container footer">
         <div>
           <Brand />
-          <p>An automation product concept by Sarfraz Saeed.</p>
+          <p>Independent product concept by Sarfraz Saeed.</p>
         </div>
         <nav aria-label="Footer navigation">
           {[...nav, { label: 'FAQ', href: '#faq' }].map((link) => (

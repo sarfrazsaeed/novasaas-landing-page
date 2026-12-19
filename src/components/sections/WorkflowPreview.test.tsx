@@ -11,7 +11,9 @@ describe('WorkflowPreview', () => {
     expect(
       screen.getByRole('heading', { name: 'Client onboarding' }),
     ).toBeInTheDocument()
-    expect(screen.getByText('Contract signed')).toBeInTheDocument()
+    expect(
+      screen.getByRole('button', { name: 'Inspect Contract signed' }),
+    ).toBeInTheDocument()
     await user.click(screen.getByRole('button', { name: 'Run sample' }))
     expect(screen.getByRole('button', { name: 'Running…' })).toBeDisabled()
     await waitFor(
@@ -34,5 +36,23 @@ describe('WorkflowPreview', () => {
     )
     expect(screen.getByRole('button', { name: 'Run sample' })).toBeEnabled()
     expect(screen.getByText('0/3')).toBeInTheDocument()
+  })
+  it('inspects a selected step, expands its payload and resets the simulator', async () => {
+    const user = userEvent.setup()
+    render(<WorkflowPreview />)
+    const node = screen.getByRole('button', {
+      name: 'Inspect Enrich & qualify',
+    })
+    await user.click(node)
+    expect(node).toHaveAttribute('aria-pressed', 'true')
+    await user.click(screen.getByRole('button', { name: 'Sample payload' }))
+    expect(screen.getByText(/"score": 84/)).toBeVisible()
+    await user.click(screen.getByRole('button', { name: 'Reset sample' }))
+    expect(
+      screen.getByRole('button', { name: 'Inspect New lead received' }),
+    ).toHaveAttribute('aria-pressed', 'true')
+    expect(
+      screen.getByRole('button', { name: 'Sample payload' }),
+    ).toHaveAttribute('aria-expanded', 'false')
   })
 })

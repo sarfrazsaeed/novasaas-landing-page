@@ -1,9 +1,7 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 import {
   ArrowDown,
   ArrowRight,
-  ArrowUpRight,
-  Check,
   ChevronDown,
   CircleDot,
   Clock3,
@@ -13,11 +11,14 @@ import {
   LayoutGrid,
   Mail,
   Play,
-  Plus,
-  ScanLine,
+  RotateCcw,
   Users,
   Workflow,
   Zap,
+  Braces,
+  CheckCircle2,
+  SlidersHorizontal,
+  Terminal,
 } from 'lucide-react'
 
 const examples = [
@@ -32,6 +33,11 @@ const examples = [
     destination: 'Sales workspace',
     icon: Users,
     time: '1.2s',
+    payloads: [
+      '{ "lead": "Taylor", "source": "web" }',
+      '{ "score": 84, "qualified": true }',
+      '{ "assigned": "Sales team" }',
+    ],
   },
   {
     label: 'Client onboarding',
@@ -44,6 +50,11 @@ const examples = [
     destination: 'Client inbox',
     icon: Mail,
     time: '1.8s',
+    payloads: [
+      '{ "contract": "signed", "client": "Acme" }',
+      '{ "package": "Growth", "project": "ready" }',
+      '{ "welcome_email": "simulated" }',
+    ],
   },
   {
     label: 'Weekly reporting',
@@ -56,30 +67,35 @@ const examples = [
     destination: 'Team workspace',
     icon: FileText,
     time: '2.4s',
+    payloads: [
+      '{ "schedule": "weekly", "day": "Mon" }',
+      '{ "period": 7, "runs": 128 }',
+      '{ "summary": "ready" }',
+    ],
   },
 ]
 
 export default function WorkflowPreview() {
   const [active, setActive] = useState(0)
   const [stage, setStage] = useState(-1)
+  const [selected, setSelected] = useState(0)
   const [runs, setRuns] = useState(128)
-  const timeout = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const [showOutput, setShowOutput] = useState(false)
   const example = examples[active]
   const running = stage >= 0 && stage < 3
   useEffect(() => {
     if (!running) return
-    timeout.current = setTimeout(() => {
+    const timer = setTimeout(() => {
       setStage(stage + 1)
-      if (stage === 2) setRuns((value) => value + 1)
-    }, 450)
-    return () => {
-      if (timeout.current) clearTimeout(timeout.current)
-    }
+      if (stage === 2) setRuns((v) => v + 1)
+    }, 540)
+    return () => clearTimeout(timer)
   }, [stage, running])
   const choose = (index: number) => {
-    if (timeout.current) clearTimeout(timeout.current)
     setStage(-1)
     setActive(index)
+    setSelected(0)
+    setShowOutput(false)
   }
   const steps = [
     {
@@ -87,171 +103,231 @@ export default function WorkflowPreview() {
       subtitle: example.source,
       type: 'TRIGGER',
       icon: Zap,
-      color: 'lime',
+      color: 'lavender',
     },
     {
       title: example.decision,
       subtitle: example.rule,
       type: 'CONDITION',
       icon: GitBranch,
-      color: 'purple',
+      color: 'blue',
     },
     {
       title: example.action,
       subtitle: example.destination,
       type: 'ACTION',
       icon: example.icon,
-      color: 'blue',
+      color: 'mint',
     },
   ]
-
+  const current = steps[selected]
+  const SelectedIcon = current.icon
   return (
-    <div className="workflow-example" id="demo">
+    <div className="workflow-example">
       <div className="preview-shell">
         <div className="preview-top">
           <div className="preview-brand">
             <span className="mini-mark">
-              <Command size={15} />
-            </span>{' '}
-            Nova<span>space</span>
+              <Command size={17} />
+            </span>
+            nova<span>studio</span>
           </div>
           <div className="preview-breadcrumb">
             <span>Workflows</span>
             <ArrowRight size={12} />
             <span>{example.name}</span>
           </div>
+          <span className="sandbox-chip">
+            <span className="live-dot" /> Sandbox
+          </span>
           <span className="preview-avatar" aria-label="Sample user">
             N
           </span>
         </div>
         <div className="preview-body">
           <aside
-            className="preview-sidebar"
-            aria-label="Illustrative workspace navigation"
+            className="workspace-sidebar"
+            aria-label="Choose a sample workflow"
           >
-            <LayoutGrid size={17} />
-            <span className="side-active">
-              <Workflow size={17} />
-            </span>
-            <ScanLine size={17} />
-            <Clock3 size={17} />
-            <span className="side-plus">
-              <Plus size={16} />
-            </span>
+            <div className="workspace-title">
+              <LayoutGrid size={16} /> My workspace
+            </div>
+            <div className="workspace-label">WORKFLOWS</div>
+            <div
+              className="example-tabs"
+              role="group"
+              aria-label="Choose a sample workflow"
+            >
+              {examples.map((item, index) => (
+                <button
+                  key={item.label}
+                  aria-pressed={active === index}
+                  onClick={() => choose(index)}
+                >
+                  <Workflow size={15} />
+                  <span>{item.label}</span>
+                  {active === index && <span className="tab-dot" />}
+                </button>
+              ))}
+            </div>
+            <div className="workspace-log">
+              <Clock3 size={15} />
+              <div>
+                <strong>{runs}</strong>
+                <small>Sample runs</small>
+              </div>
+            </div>
           </aside>
           <div className="preview-main">
             <div className="preview-toolbar">
               <div>
-                <span className="preview-small">WORKFLOW / DRAFT</span>
-                <h2>{example.name}</h2>
+                <span className="preview-small">VISUAL EDITOR</span>
+                <h3>{example.name}</h3>
               </div>
-              <button
-                className="run-button"
-                disabled={running}
-                onClick={() => setStage(0)}
-              >
-                <Play size={13} fill="currentColor" />{' '}
-                {running ? 'Running…' : 'Run sample'}
-              </button>
+              <div className="toolbar-actions">
+                <button
+                  className="reset-button"
+                  aria-label="Reset sample"
+                  title="Reset sample"
+                  onClick={() => {
+                    setStage(-1)
+                    setSelected(0)
+                    setShowOutput(false)
+                  }}
+                >
+                  <RotateCcw size={15} />
+                </button>
+                <button
+                  className="run-button"
+                  disabled={running}
+                  onClick={() => setStage(0)}
+                >
+                  <Play size={13} fill="currentColor" />
+                  {running ? 'Running…' : 'Run sample'}
+                </button>
+              </div>
             </div>
             <div className="preview-workarea">
               <div className="diagram">
+                <div className="canvas-label">
+                  <span>
+                    <CircleDot size={12} /> Workflow canvas
+                  </span>
+                  <span>3 steps</span>
+                </div>
                 {steps.map((step, index) => {
                   const Icon = step.icon
                   const completed = stage > index
                   return (
                     <div className="diagram-group" key={step.type}>
                       {index > 0 && (
-                        <div className="wire">
-                          <ArrowDown size={12} />
+                        <div
+                          className={'wire ' + (completed ? 'wire-done' : '')}
+                        >
+                          <ArrowDown size={13} />
                         </div>
                       )}
-                      <div
-                        className={`diagram-step ${stage === index ? 'step-running' : ''} ${completed ? 'step-done' : ''}`}
+                      <button
+                        className={`diagram-step ${selected === index ? 'step-selected' : ''} ${stage === index ? 'step-running' : ''} ${completed ? 'step-done' : ''}`}
+                        onClick={() => {
+                          setSelected(index)
+                          setShowOutput(false)
+                        }}
+                        aria-pressed={selected === index}
+                        aria-label={'Inspect ' + step.title}
                       >
-                        <span className={`node-icon ${step.color}`}>
-                          <Icon size={17} />
+                        <span className={'node-icon ' + step.color}>
+                          <Icon size={20} />
                         </span>
-                        <div>
-                          <span className="step-type">{step.type}</span>
+                        <span className="step-copy">
+                          <small>{step.type}</small>
                           <strong>{step.title}</strong>
-                          <small>{step.subtitle}</small>
-                        </div>
+                          <span>{step.subtitle}</span>
+                        </span>
                         {completed ? (
-                          <Check size={15} className="node-check" />
+                          <CheckCircle2 className="node-check" size={17} />
                         ) : (
-                          <CircleDot size={13} className="node-indicator" />
+                          <CircleDot className="node-indicator" size={15} />
                         )}
-                      </div>
+                      </button>
                     </div>
                   )
                 })}
+                <div className="canvas-end">
+                  <span />
+                  <span>End of workflow</span>
+                  <span />
+                </div>
               </div>
               <div className="run-inspector">
                 <div className="inspector-title">
-                  <span>Run activity</span>
-                  <ChevronDown size={13} />
+                  <SlidersHorizontal size={15} /> Step inspector
                 </div>
-                <div className="inspector-status">
-                  <span className={`status-dot ${running ? 'pulsing' : ''}`} />{' '}
-                  {running
-                    ? 'In progress'
-                    : stage === 3
-                      ? 'Successful'
-                      : 'Ready to run'}
+                <div className="inspector-step">
+                  <span className={'node-icon ' + current.color}>
+                    <SelectedIcon size={20} />
+                  </span>
+                  <div>
+                    <strong>{current.title}</strong>
+                    <small>
+                      {current.type.toLowerCase()} · Step {selected + 1}
+                    </small>
+                  </div>
                 </div>
-                <div className="inspector-line">
-                  <span>Sample runs</span>
-                  <strong>{runs}</strong>
+                <div className="inspect-detail">
+                  <small>Configuration</small>
+                  <strong>{current.subtitle}</strong>
                 </div>
-                <div className="inspector-line">
-                  <span>Steps passed</span>
-                  <strong>{Math.max(0, stage)}/3</strong>
+                <button
+                  className="output-toggle"
+                  aria-expanded={showOutput}
+                  aria-controls="output-preview"
+                  onClick={() => setShowOutput(!showOutput)}
+                >
+                  <Braces size={15} /> Sample payload
+                  <ChevronDown size={14} />
+                </button>
+                <pre id="output-preview" hidden={!showOutput}>
+                  {example.payloads[selected]}
+                </pre>
+                <div className="run-summary">
+                  <div className="inspector-title">
+                    <Terminal size={14} /> Run activity
+                  </div>
+                  <div className="inspector-status">
+                    <span
+                      className={'live-dot ' + (running ? 'pulsing' : '')}
+                    />
+                    {running
+                      ? 'In progress'
+                      : stage === 3
+                        ? 'Successful'
+                        : 'Ready to run'}
+                  </div>
+                  <div className="inspector-line">
+                    <span>Steps passed</span>
+                    <strong>{Math.max(0, stage)}/3</strong>
+                  </div>
+                  <div className="progress-track">
+                    <i
+                      style={{ width: (Math.max(0, stage) / 3) * 100 + '%' }}
+                    />
+                  </div>
+                  <div className="inspector-line">
+                    <span>Duration</span>
+                    <strong>{stage === 3 ? example.time : '—'}</strong>
+                  </div>
                 </div>
-                <div className="inspector-line">
-                  <span>Duration</span>
-                  <strong>{stage === 3 ? example.time : '—'}</strong>
-                </div>
-                <div className="mini-chart" aria-hidden="true">
-                  {[26, 42, 34, 58, 46, 70, 57, 81, 67, 92, 76, 100].map(
-                    (height, i) => (
-                      <i key={i} style={{ height: height + '%' }} />
-                    ),
-                  )}
-                </div>
-                <span className="inspector-note">Illustrative data</span>
               </div>
             </div>
             <div className="preview-bottom">
               <span>
-                <span className="status-dot" /> Sandbox mode
+                <span className="live-dot" /> Local simulation
               </span>
-              <span>
-                No external actions <ArrowUpRight size={11} />
-              </span>
+              <span>No external actions</span>
             </div>
           </div>
         </div>
-      </div>
-      <div className="preview-controls">
-        <div
-          className="example-tabs"
-          role="group"
-          aria-label="Choose a sample workflow"
-        >
-          {examples.map((item, index) => (
-            <button
-              key={item.label}
-              aria-pressed={active === index}
-              onClick={() => choose(index)}
-            >
-              {item.label}
-            </button>
-          ))}
-        </div>
-        <span className="live-caption">
-          <span className="status-dot" /> Interactive demo
-        </span>
       </div>
       <p className="sr-only" role="status">
         {running
